@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEVA SHOP — Меваҳои Тоҷикистон</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#333}
+.container{width:96%;max-width:1250px;margin:auto}
+.top{background:#397d25;color:white;padding:12px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px}
+header{padding:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo h1{color:#398321;margin:5px 0}
+.logo small{color:#777}
+.contact{text-align:center}
+.contact h2{color:#398321;margin-bottom:5px}
+#search{padding:12px;border:1px solid #398321;border-radius:5px;width:210px}
+button{cursor:pointer}
+.search-btn,.main-btn{padding:11px 15px;background:#398321;color:white;border:0;border-radius:5px}
+nav{background:#398321;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+nav a{color:white;text-decoration:none;margin:5px 12px;font-weight:bold;display:inline-block}
+nav a:hover{color:yellow}
+.advantages{display:flex;justify-content:space-around;flex-wrap:wrap;padding:18px;text-align:center;color:#398321;font-weight:bold}
+.section-title{text-align:center;color:#398321;margin:30px 0 20px}
+.clock-box{text-align:center;background:#f3f8f0;padding:12px;color:#398321;font-weight:bold}
+.slider{position:relative;height:350px;overflow:hidden;margin:15px 0;border-radius:8px;background:#eee}
+.slide{width:100%;height:100%;object-fit:cover;display:none}
+.slide.active{display:block}
+.slider-caption{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:white;background:#0008;padding:12px;font-size:20px}
+.slider button{position:absolute;top:45%;border:0;background:#398321;color:white;padding:12px;font-size:20px;border-radius:5px}
+.prev{left:12px}.next{right:12px}
+.category{text-align:center;margin:20px 0}
+.category button{background:#398321;color:white;border:0;padding:10px 16px;margin:5px;border-radius:5px}
+.fruits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:30px}
+.fruit-card{background:white;border:1px solid #ddd;padding:10px;text-align:center;transition:.3s}
+.fruit-card:hover{border-color:#398321;box-shadow:0 3px 10px #ccc;transform:translateY(-3px)}
+.fruit-img{height:150px;width:100%;background:white;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fruit-img img{width:100%;height:100%;object-fit:contain}
+.fruit-card h3{color:#398321;margin:12px 0}
+.fruit-card p{font-size:14px}
+.fruit-card strong{color:#d51c7b;display:block;margin:12px 0}
+.buttons button{background:#398321;color:white;border:0;padding:9px 12px;margin:3px;border-radius:3px}
+.buttons button:hover,.main-btn:hover{opacity:.8}
+.panel{background:#fff;padding:24px;margin:22px 0;border:1px solid #e1e1e1;border-left:4px solid #398321;border-radius:5px}
+.panel h2{color:#398321;text-align:center}
+.panel p{line-height:1.7}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+input,textarea,select{font:inherit;padding:11px;border:1px solid #bbb;border-radius:5px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.full{grid-column:1/-1}
+.cart-table{width:100%;border-collapse:collapse;margin-top:15px}
+.cart-table th,.cart-table td{border:1px solid #ddd;padding:10px;text-align:center}
+.cart-table th{background:#398321;color:white}
+.remove-btn{background:#c52a80;color:white;border:0;padding:6px 10px;border-radius:4px}
+.total{font-size:20px;color:#c52a80;font-weight:bold;text-align:right}
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.media-grid img{width:100%;height:190px;object-fit:cover;border-radius:5px}
+video{width:100%;max-height:400px;background:#222;border-radius:5px}
+.map{width:100%;height:320px;border:0;border-radius:5px}
+footer{background:#397d25;color:white;text-align:center;padding:22px;margin-top:25px}
+footer a{color:white}
+#toTop{position:fixed;right:20px;bottom:20px;background:#c52a80;color:white;border:0;border-radius:50%;width:48px;height:48px;font-size:22px;display:none;z-index:20}
+.message{padding:10px;background:#f1f8ed;border-radius:5px;margin-top:10px}
+.site-map{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.site-map a{color:#398321}
+@media(max-width:800px){
+ .fruits{grid-template-columns:repeat(2,1fr)}
+ header{justify-content:center;text-align:center}
+ .media-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:500px){
+ .fruits{grid-template-columns:1fr}
+ .media-grid,.form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .slider{height:230px}
+ nav a{margin:6px}
+ .cart-table th,.cart-table td{padding:5px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="top">
+<span>Меваҳои Тоҷикистон</span>
+<span>Нархҳои дастрас</span>
+<span>Меваҳои тару тоза</span>
+<span>Расонидани фармоиш</span>
+</div>
+
+<header>
+<div class="logo">
+<small>Интернет-магазин</small>
+<h1>MEVA SHOP</h1>
+</div>
+
+<div class="contact">
+<h2>+992 985884143</h2>
+<p>Хуҷанд, Тоҷикистон</p>
+</div>
+
+<div>
+<input id="search" type="text" placeholder="Ҷустуҷӯи мева...">
+<button class="search-btn" onclick="searchFruit()">🔍</button>
+</div>
+
+<div>
+<button class="main-btn" onclick="showRegister()">Бақайдгирӣ</button>
+<button class="main-btn" onclick="location.href='#cart'">🛒 Сабад (<span id="cartCount">0</span>)</button>
+</div>
+</header>
+
+<nav>
+<a href="#home">Асосӣ</a>
+<a href="#fruits">Меваҳо</a>
+<a href="#cart">Сабади харид</a>
+<a href="#order">Фармоиш</a>
+<a href="#about">Дар бораи мо</a>
+<a href="#media">Медиа</a>
+<a href="#delivery">Расонидан</a>
+<a href="#contact">Тамос</a>
+</nav>
+
+<div class="clock-box">
+Соати ҳозира: <span id="clock"></span>
+&nbsp; | &nbsp;
+Сана: <span id="today"></span>
+</div>
+
+<section id="home">
+<div class="slider">
+<img class="slide active" src="img/SebB.jpg" alt="Себ">
+<img class="slide" src="img/ZZZardolu.jpg" alt="Зардолу">
+<img class="slide" src="img/AngurRRRR.jpg" alt="Ангур">
+<button class="prev" onclick="changeSlide(-1)">❮</button>
+<button class="next" onclick="changeSlide(1)">❯</button>
+<div class="slider-caption">Меваҳои тару тозаи Тоҷикистон</div>
+</div>
+</section>
+
+<section class="advantages">
+<div>Меваҳои боғӣ</div>
+<div>Меваҳои маҳаллӣ</div>
+<div>Ҳосили Тоҷикистон</div>
+<div>Расонидани фармоиш</div>
+</section>
+
+<h2 class="section-title" id="fruits">Меваҳои дар Тоҷикистон парваришшаванда</h2>
+
+<div class="category">
+<button onclick="filterFruits('all')">Ҳамаи меваҳо</button>
+<button onclick="filterFruits('fresh')">Меваҳои тару тоза</button>
+<button onclick="filterFruits('dry')">Меваҳои хушк</button>
+</div>
+
+<section class="fruits" id="fruitList"></section>
+
+<section class="panel" id="cart">
+<h2>🛒 Сабади харид</h2>
+<p>Дар ин қисм меваҳои интихобшуда ва маблағи умумии харид нишон дода мешаванд.</p>
+<div style="overflow-x:auto">
+<table class="cart-table">
+<thead>
+<tr><th>Мева</th><th>Нарх</th><th>Миқдор (кг)</th><th>Ҳамагӣ</th><th>Амалиёт</th></tr>
+</thead>
+<tbody id="cartItems">
+<tr><td colspan="5">Сабад холӣ аст.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="total">Ҳамагӣ: <span id="cartTotal">0</span> сомонӣ</p>
+<button class="main-btn" onclick="clearCart()">Холӣ кардани сабад</button>
+<button class="main-btn" onclick="location.href='#order'">Ба фармоиш гузаштан</button>
+</section>
+
+<section class="panel" id="order">
+<h2>Формаи фармоиш</h2>
+<p>Барои сабти фармоиш маълумоти заруриро пур кунед.</p>
+<form onsubmit="submitOrder(event)">
+<div class="form-grid">
+<input id="customerName" required placeholder="Ному насаб">
+<input id="customerPhone" required type="tel" placeholder="Рақами телефон">
+<input id="customerEmail" type="email" placeholder="Почтаи электронӣ">
+<input id="customerAddress" required placeholder="Суроғаи расонидан">
+<textarea id="orderNote" class="full" placeholder="Шарҳи иловагӣ"></textarea>
+<button class="main-btn full" type="submit">Фиристодани фармоиш</button>
+</div>
+</form>
+<div id="orderMessage" class="message" hidden></div>
+</section>
+
+<section class="panel" id="about">
+<h2>Дар бораи MEVA SHOP</h2>
+<p>Интернет-мағозаи MEVA SHOP ба пешниҳоди меваҳои Тоҷикистон бахшида шудааст. Дар ин ҷо маълумот ва нархи намунавии меваҳои маҳаллӣ оварда шудааст.</p>
+</section>
+
+<section class="panel" id="delivery">
+<h2>Расонидани фармоиш</h2>
+<p>Фармоишро тавассути формаи сайт сабт кардан мумкин аст. Барои расонидан суроға ва рақами телефонро дуруст ворид кунед.</p>
+<ul>
+<li>Қабули фармоиш тавассути сайт.</li>
+<li>Муайян кардани суроғаи расонидан.</li>
+<li>Тамос барои тасдиқи фармоиш.</li>
+<li>Расонидани маҳсулот мувофиқи мувофиқа.</li>
+</ul>
+</section>
+
+<section class="panel" id="reviews">
+<h2>Фикру мулоҳизаҳо</h2>
+<form onsubmit="sendReview(event)">
+<div class="form-grid">
+<input id="reviewName" required placeholder="Номи шумо">
+<select id="reviewRating">
+<option value="5">★★★★★ — Аъло</option>
+<option value="4">★★★★ — Хуб</option>
+<option value="3">★★★ — Қаноатбахш</option>
+</select>
+<textarea id="reviewText" class="full" required placeholder="Фикру мулоҳизаи худро нависед"></textarea>
+<button class="main-btn full" type="submit">Ирсоли фикру мулоҳиза</button>
+</div>
+</form>
+<div id="reviewList"></div>
+</section>
+
+
+
+<section class="panel" id="fruit-information">
+<h2>Маълумот оиди меваҳо</h2>
+<p>Дар ҷадвали зерин витаминҳо ва фоидаи асосии 20 намуди мева нишон дода шудаанд.</p>
+<div style="overflow-x:auto">
+<table class="cart-table">
+<thead><tr><th>№</th><th>Номи мева</th><th>Витаминҳо</th><th>Фоидаи мева</th></tr></thead>
+<tbody id="informationTable"></tbody>
+</table>
+</div>
+</section>
+
+<section class="panel" id="map">
+<h2>Харитаи ҷойгиршавӣ</h2>
+<p>Ҷойгиршавии шаҳри Хуҷанд дар харита:</p>
+<iframe class="map" src="https://www.openstreetmap.org/export/embed.html?bbox=69.55%2C40.25%2C69.68%2C40.32&layer=mapnik" loading="lazy"></iframe>
+</section>
+
+<section class="panel" id="register">
+<h2>Бақайдгирии корбар</h2>
+<form onsubmit="registerUser(event)">
+<div class="form-grid">
+<input id="regName" required placeholder="Ному насаб">
+<input id="regEmail" required type="email" placeholder="Почтаи электронӣ">
+<input id="regPassword" required type="password" minlength="6" placeholder="Рамз (на кам аз 6 аломат)">
+<input id="regPassword2" required type="password" minlength="6" placeholder="Такрори рамз">
+<button class="main-btn full" type="submit">Бақайдгирӣ</button>
+</div>
+</form>
+<div id="registerMessage" class="message" hidden></div>
+</section>
+
+<section class="panel">
+<h2>Харитаи сайт — Навигатсия</h2>
+<div class="site-map">
+<a href="#home">Асосӣ</a>
+<a href="#fruits">Меваҳо</a>
+<a href="#cart">Сабади харид</a>
+<a href="#order">Фармоиш</a>
+<a href="#about">Дар бораи мо</a>
+<a href="#delivery">Расонидан</a>
+<a href="#reviews">Фикру мулоҳизаҳо</a>
+<a href="#media">Медиа</a>
+<a href="#fruit-information">Маълумот</a>
+<a href="#map">Харита</a>
+<a href="#register">Бақайдгирӣ</a>
+<a href="#contact">Тамос</a>
+</div>
+</section>
+
+<section class="panel" id="contact">
+<h2>Тамос</h2>
+<p>Телефон: +992 985884143</p>
+<p>Суроға: Хуҷанд, Тоҷикистон</p>
+<form onsubmit="sendContact(event)">
+<div class="form-grid">
+<input id="contactName" required placeholder="Номи шумо">
+<input id="contactEmail" required type="email" placeholder="Почтаи электронии шумо">
+<textarea id="contactText" class="full" required placeholder="Матни паём"></textarea>
+<button class="main-btn full" type="submit">Фиристодани паём</button>
+</div>
+</form>
+<div id="contactMessage" class="message" hidden></div>
+</section>
+
+<footer>
+<p>© 2026 MEVA SHOP. Ҳамаи ҳуқуқҳо ҳифз шудаанд.</p>
+<p>Меваҳои тару тозаи Тоҷикистон</p>
+<a href="#home">Бозгашт ба саҳифаи асосӣ</a>
+</footer>
+
+</div>
+
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// Маълумоти меваҳо
+const fruits = [
+{name:"Себ",price:15,image:"Seb.jpg",category:"fresh",desc:"Меваи ширин ва сероб."},
+{name:"Нок",price:17,image:"Nok.jpg",category:"fresh",desc:"Мулоим ва ширин."},
+{name:"Зардолу",price:15,image:"Zardolu.jpg",category:"fresh",desc:"Ширин ва хушбӯй."},
+{name:"Шафтолу",price:20,image:"Shaftolu.jpg",category:"fresh",desc:"Нарм ва хуштаъм."},
+{name:"Ангур",price:20,image:"Angur.jpg",category:"fresh",desc:"Ширин ва сероб."},
+{name:"Анор",price:25,image:"Anor.jpg",category:"fresh",desc:"Донаҳои сурх ва боллазат."},
+{name:"Гелос",price:30,image:"Gelos.jpg",category:"fresh",desc:"Сурх ва ширин."},
+{name:"Олу",price:18,image:"Olu.jpg",category:"fresh",desc:"Ширин ё турш."},
+{name:"Харбуза",price:10,image:"Kharbuza.jpg",category:"fresh",desc:"Ширин ва хушбӯй."},
+{name:"Тарбуз",price:8,image:"Tarbuz.jpg",category:"fresh",desc:"Сероб ва тароватбахш."},
+{name:"Биҳӣ",price:20,image:"Bihi.jpg",category:"fresh",desc:"Хушбӯй ва хуштаъм."},
+{name:"Хурмо",price:25,image:"Khurmo.jpg",category:"fresh",desc:"Ширин ва мулоим."},
+{name:"Анҷир",price:30,image:"Anjir.jpg",category:"fresh",desc:"Мулоим ва ширин."},
+{name:"Тут",price:15,image:"Tut.jpg",category:"fresh",desc:"Сафед ё сиёҳ."},
+{name:"Олуча",price:18,image:"Olucha.jpg",category:"fresh",desc:"Меваи майдаи турш."},
+{name:"Себи биҳиштӣ",price:20,image:"Sebi_bihishti.jpg",category:"fresh",desc:"Меваи хурди боғӣ."},
+{name:"Мавиз",price:40,image:"Maviz.jpg",category:"dry",desc:"Ангури хушкшуда."},
+{name:"Зардолуи хушк",price:45,image:"Zardolui_khushk.jpg",category:"dry",desc:"Меваи хушкшуда."},
+{name:"Ноки тирамоҳӣ",price:18,image:"Noki_tiramohi.jpg",category:"fresh",desc:"Ширин ва сероб."},
+{name:"Ангури кишмиш",price:25,image:"Anguri_kishmish.jpg",category:"fresh",desc:"Ангури ширин."}
+];
+
+let cart = [];
+let currentSlide = 0;
+
+// Намоиши меваҳо
+function displayFruits(list){
+const area=document.getElementById("fruitList");
+area.innerHTML="";
+list.forEach((fruit)=>{
+const card=document.createElement("article");
+card.className="fruit-card";
+card.innerHTML=`
+<div class="fruit-img"><img src="img/${fruit.image}" alt="${fruit.name}"></div>
+<h3>${fruit.name}</h3>
+<p>${fruit.desc}</p>
+<strong>${fruit.price} сомонӣ / кг</strong>
+<div class="buttons">
+<button onclick="addToCart('${fruit.name}')">Ба сабад</button>
+</div>`;
+area.appendChild(card);
+});
+}
+
+function filterFruits(category){
+const result=category==="all"?fruits:fruits.filter(f=>f.category===category);
+displayFruits(result);
+}
+
+function searchFruit(){
+const query=document.getElementById("search").value.trim().toLowerCase();
+const result=fruits.filter(f=>f.name.toLowerCase().includes(query));
+displayFruits(result);
+if(result.length===0) alert("Мева ёфт нашуд!");
+}
+
+document.getElementById("search").addEventListener("keydown",e=>{
+if(e.key==="Enter")searchFruit();
+});
+
+// Сабади харид
+function addToCart(name){
+const fruit=fruits.find(f=>f.name===name);
+const item=cart.find(x=>x.name===name);
+if(item)item.qty++;
+else cart.push({...fruit,qty:1});
+updateCart();
+}
+
+function updateCart(){
+const body=document.getElementById("cartItems");
+body.innerHTML="";
+let total=0;
+let count=0;
+
+if(cart.length===0){
+body.innerHTML='<tr><td colspan="5">Сабад холӣ аст.</td></tr>';
+}
+
+cart.forEach(item=>{
+const sum=item.price*item.qty;
+total+=sum;
+count+=item.qty;
+const row=document.createElement("tr");
+row.innerHTML=`
+<td>${item.name}</td>
+<td>${item.price} сомонӣ</td>
+<td>
+<button onclick="changeQty('${item.name}',-1)">−</button>
+${item.qty}
+<button onclick="changeQty('${item.name}',1)">+</button>
+</td>
+<td>${sum} сомонӣ</td>
+<td><button class="remove-btn" onclick="removeItem('${item.name}')">Нест кардан</button></td>`;
+body.appendChild(row);
+});
+
+document.getElementById("cartTotal").textContent=total;
+document.getElementById("cartCount").textContent=count;
+}
+
+function changeQty(name,amount){
+const item=cart.find(x=>x.name===name);
+if(!item)return;
+item.qty+=amount;
+if(item.qty<=0)removeItem(name);
+else updateCart();
+}
+
+function removeItem(name){
+cart=cart.filter(x=>x.name!==name);
+updateCart();
+}
+
+function clearCart(){
+cart=[];
+updateCart();
+}
+
+// Формаи фармоиш
+function submitOrder(event){
+event.preventDefault();
+if(cart.length===0){
+alert("Аввал ба сабад мева илова кунед!");
+return;
+}
+const name=document.getElementById("customerName").value;
+const phone=document.getElementById("customerPhone").value;
+const address=document.getElementById("customerAddress").value;
+const total=document.getElementById("cartTotal").textContent;
+document.getElementById("orderMessage").hidden=false;
+document.getElementById("orderMessage").textContent=
+"Фармоиши намунавӣ қабул шуд. Харидор: "+name+
+". Телефон: "+phone+". Суроға: "+address+
+". Маблағи умумӣ: "+total+" сомонӣ.";
+}
+
+// Фикру мулоҳизаҳо
+function sendReview(event){
+event.preventDefault();
+const name=document.getElementById("reviewName").value;
+const rating=document.getElementById("reviewRating").value;
+const text=document.getElementById("reviewText").value;
+const review=document.createElement("div");
+review.className="message";
+const heading=document.createElement("b");
+heading.textContent=name+" — "+ "★".repeat(Number(rating));
+const paragraph=document.createElement("p");
+paragraph.textContent=text;
+review.append(heading,paragraph);
+document.getElementById("reviewList").prepend(review);
+event.target.reset();
+}
+
+// Бақайдгирӣ
+function showRegister(){
+document.getElementById("register").scrollIntoView({behavior:"smooth"});
+}
+
+function registerUser(event){
+event.preventDefault();
+const password=document.getElementById("regPassword").value;
+const repeat=document.getElementById("regPassword2").value;
+const message=document.getElementById("registerMessage");
+message.hidden=false;
+
+if(password!==repeat){
+message.textContent="Рамзҳо мувофиқат намекунанд!";
+return;
+}
+message.textContent="Формаи бақайдгирӣ пур карда шуд. Барои бақайдгирии воқеӣ сервер лозим аст.";
+event.target.reset();
+}
+
+// Тамос
+function sendContact(event){
+event.preventDefault();
+const message=document.getElementById("contactMessage");
+message.hidden=false;
+message.textContent="Паёми шумо дар ин намоиши маҳаллӣ қабул карда шуд. Барои фиристодани воқеӣ пайваст кардани сервер ё почтаи электронӣ лозим аст.";
+event.target.reset();
+}
+
+// Соат ва сана
+function updateClock(){
+const now=new Date();
+document.getElementById("clock").textContent=now.toLocaleTimeString("tg-TJ");
+document.getElementById("today").textContent=now.toLocaleDateString("tg-TJ");
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// Слайдери 3 акс
+const slides=document.querySelectorAll(".slide");
+function showSlide(index){
+slides.forEach(s=>s.classList.remove("active"));
+currentSlide=(index+slides.length)%slides.length;
+slides[currentSlide].classList.add("active");
+}
+function changeSlide(step){
+showSlide(currentSlide+step);
+}
+setInterval(()=>changeSlide(1),4000);
+
+// Тугмаи бозгашт ба боло
+window.addEventListener("scroll",()=>{
+document.getElementById("toTop").style.display=
+window.scrollY>300?"block":"none";
+});
+
+// Ҷадвали маълумот
+const information=[
+["Себ","C, K, B","Нах дорад ва ба кори ҳозима мусоидат мекунад."],
+["Нок","C, K","Барои кори ҳозима муфид буда, оби зиёд дорад."],
+["Зардолу","A, C, E","Дорои бета-каротин мебошад."],
+["Шафтолу","A, C, E","Об ва нах дорад."],
+["Ангур","C, K, B","Дорои антиоксидантҳо мебошад."],
+["Анор","C, K, B9","Манбаи антиоксидантҳо мебошад."],
+["Гелос","C, A","Дорои моддаҳои фоиданок мебошад."],
+["Олу","C, K","Нах дорад."],
+["Харбуза","A, C","Об ва моддаҳои фоиданок дорад."],
+["Тарбуз","A, C","Оби зиёд дорад."],
+["Биҳӣ","C, B","Нах дорад."],
+["Хурмо","A, C, B","Манбаи нах мебошад."],
+["Анҷир","B6, K","Нах дорад."],
+["Тут","C, K, E","Дорои антиоксидантҳо мебошад."],
+["Олуча","A, C","Дорои витаминҳо мебошад."],
+["Себи биҳиштӣ","A, C, E","Нах ва антиоксидантҳо дорад."],
+["Мавиз","B, K","Манбаи энергия мебошад."],
+["Зардолуи хушк","A, E, B","Дорои нах ва минералҳо мебошад."],
+["Ноки тирамоҳӣ","C, K","Нах дорад."],
+["Ангури кишмиш","C, K, B","Манбаи энергия мебошад."]
+];
+
+const table=document.getElementById("informationTable");
+information.forEach((item,index)=>{
+const row=document.createElement("tr");
+[index+1,...item].forEach(value=>{
+const cell=document.createElement("td");
+cell.textContent=value;
+row.appendChild(cell);
+});
+table.appendChild(row);
+});
+
+// Намоиши аввалия
+displayFruits(fruits);
+updateCart();
+</script>
+</body>
+</html>
